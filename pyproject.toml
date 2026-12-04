@@ -20,6 +20,7 @@ quote-style = "single"
 
 [tool.ruff.lint]
 extend-select = [
+    "A",  # flake8-builtins: names that shadow builtins
     "ANN",  # flake8-annotations: type annotations on functions
     "ARG",  # unused arguments
     "B",  # flake8-bugbear: likely bugs
@@ -31,10 +32,13 @@ extend-select = [
     "F",  # Pyflakes
     "FURB",  # refurb: modern idioms
     "I",  # isort: import sorting
+    "N",  # pep8-naming: PEP 8 names
     "PERF",  # performance anti-patterns
     "PGH",  # pygrep-hooks: ignore comments must name rules
     "PIE",  # unnecessary code
     "PLC",  # pylint conventions
+    "PLE",  # pylint errors
+    "PLW",  # pylint warnings
     "PT",  # pytest style
     "RET",  # needless code around return
     "RUF",  # Ruff-specific rules
