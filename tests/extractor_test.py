@@ -3,12 +3,15 @@ from __future__ import annotations
 import json
 import pathlib
 import shutil
-from collections.abc import Iterator
+from typing import TYPE_CHECKING
 from unittest import mock
 
 import pytest
 
 import google_keep_extractor
+
+if TYPE_CHECKING:
+    from collections.abc import Iterator
 
 TESTING_DIR = pathlib.Path('testing')
 EXPECTED_EXPORT_DIR = TESTING_DIR / 'expected' / 'export'
@@ -31,7 +34,8 @@ def export_path(tmp_path: pathlib.Path) -> pathlib.Path:
     return tmp_path / 'export'
 
 
-@pytest.fixture
+# Every test in this module runs the extractor on tmp dirs.
+@pytest.fixture(autouse=True)
 def patched_paths(
     import_path: pathlib.Path, export_path: pathlib.Path
 ) -> Iterator[None]:
@@ -45,7 +49,7 @@ def patched_paths(
 
 @pytest.fixture
 def export_dir(
-    import_path: pathlib.Path, export_path: pathlib.Path, patched_paths: None
+    import_path: pathlib.Path, export_path: pathlib.Path
 ) -> pathlib.Path:
     """Copy test input to tmp input dir and return the tmp export dir."""
     input_dir = TESTING_DIR / 'input' / 'Takeout' / 'Keep'
@@ -89,7 +93,6 @@ def test_generated_file_content(
 
 def test_empty_input_dir(
     export_path: pathlib.Path,
-    patched_paths: None,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     result = google_keep_extractor.main()
@@ -101,7 +104,6 @@ def test_empty_input_dir(
 
 def test_note_without_text_or_list_prints_message(
     import_path: pathlib.Path,
-    patched_paths: None,
     capsys: pytest.CaptureFixture[str],
 ) -> None:
     note = {

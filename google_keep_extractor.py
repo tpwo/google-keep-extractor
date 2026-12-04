@@ -131,7 +131,7 @@ def _get_text(note: dict[str, object]) -> str:
         if not isinstance(text, str):
             raise NotImplementedError
         return text
-    elif JSON_NOTE_LIST in note:
+    if JSON_NOTE_LIST in note:
         items = []
         print(
             f'Note `{note[JSON_NOTE_TITLE]}` '
@@ -150,12 +150,11 @@ def _get_text(note: dict[str, object]) -> str:
             checkbox = '[x]' if is_checked else '[ ]'
             items.append(f'* {checkbox} {text}')
         return '\n'.join(items) + '\n'
-    else:
-        print(
-            f"Note `{note[JSON_NOTE_TITLE]}` doesn't have `textContent` "
-            f'or `{JSON_NOTE_LIST}`. No text will be extracted.'
-        )
-        return ''
+    print(
+        f"Note `{note[JSON_NOTE_TITLE]}` doesn't have `textContent` "
+        f'or `{JSON_NOTE_LIST}`. No text will be extracted.'
+    )
+    return ''
 
 
 def _get_attachments(note: dict[str, object]) -> list[str]:
@@ -214,10 +213,7 @@ def _note_to_str(note: Note) -> str:
     )
     labels_str = f'Labels: {", ".join(note.labels)}' if note.labels else ''
     all_elems = f'# {note.title}', note.text, attachments_str, labels_str
-    existing_elems = []
-    for elem in all_elems:
-        if elem:
-            existing_elems.append(elem.strip())
+    existing_elems = [elem.strip() for elem in all_elems if elem]
     md_content = '\n\n'.join(existing_elems)
     return md_content + '\n'
 
