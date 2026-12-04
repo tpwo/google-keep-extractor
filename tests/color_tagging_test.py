@@ -2,8 +2,8 @@ from __future__ import annotations
 
 import json
 import pathlib
+from datetime import UTC
 from datetime import datetime
-from datetime import timezone
 from unittest import mock
 
 import google_keep_extractor
@@ -94,7 +94,7 @@ def test_label_deduplication(tmp_path):
 def test_label_order_preservation():
     note = google_keep_extractor.Note(
         title='Order test',
-        created_at=datetime.now(timezone.utc),
+        created_at=datetime.now(UTC),
         text='Some text',
         labels=['zebra', 'alpha', 'medium'],
     )

@@ -1,5 +1,7 @@
 [tool.ruff]
 line-length = 79
+# minimum supported Python; keep in sync with tox.ini and CI
+target-version = "py311"
 
 [tool.ruff.format]
 quote-style = "single"

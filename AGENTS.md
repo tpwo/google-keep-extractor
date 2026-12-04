@@ -2,7 +2,7 @@
 
 ## Project
 
-Single-module tool (`google_keep_extractor.py`, stdlib only, Python 3.10+) that converts Google Keep Takeout JSON exports into Markdown files plus copied attachments.
+Single-module tool (`google_keep_extractor.py`, stdlib only, Python 3.11+) that converts Google Keep Takeout JSON exports into Markdown files plus copied attachments.
 
 ## Commands
 
