@@ -24,6 +24,7 @@ extend-select = [
     "ARG",  # unused arguments
     "B",  # flake8-bugbear: likely bugs
     "C4",  # flake8-comprehensions: needless comprehensions and calls
+    "D",  # pydocstyle: docstrings
     "DTZ",  # datetime without a timezone
     "E",  # pycodestyle errors
     "ERA",  # commented-out code
@@ -48,6 +49,13 @@ extend-select = [
 # A long message at `raise` is fine; add a custom exception class only
 # where a caller catches it.
 ignore = ["TRY003"]
+
+[tool.ruff.lint.per-file-ignores]
+# Test names describe the test.
+"tests/**" = ["D1"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
 
 [tool.ruff.lint.flake8-tidy-imports]
 ban-relative-imports = "all"

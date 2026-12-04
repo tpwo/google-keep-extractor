@@ -1,3 +1,5 @@
+"""Convert Google Keep Takeout JSON exports into Markdown files."""
+
 from __future__ import annotations
 
 import dataclasses
@@ -26,6 +28,8 @@ JSON_NOTE_COLOR = 'color'
 
 
 class Color(StrEnum):
+    """Keep note color: internal enum name mapped to its UI color name."""
+
     RED = 'coral'
     ORANGE = 'peach'
     YELLOW = 'sand'
@@ -42,6 +46,8 @@ class Color(StrEnum):
 
 @dataclasses.dataclass
 class Note:
+    """A Keep note with the fields exported to Markdown."""
+
     title: str
     created_at: datetime
     text: str
@@ -51,6 +57,14 @@ class Note:
 
 
 def main() -> int:
+    """Export each note in `IMPORT_PATH` to a Markdown file in `EXPORT_PATH`.
+
+    Also copies the attachments of each note.
+
+    Returns:
+        Exit code 0, also when a note fails to load: the error is printed
+        and the note is skipped.
+    """
     EXPORT_PATH.mkdir(exist_ok=True)
     for note in _load_notes(IMPORT_PATH):
         timestamp = note.created_at.strftime(FILE_TIME_FORMAT)

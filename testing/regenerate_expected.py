@@ -1,3 +1,5 @@
+"""Regenerate expected test output from the test input."""
+
 from __future__ import annotations
 
 import pathlib
