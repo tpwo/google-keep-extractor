@@ -71,7 +71,7 @@ Prerequisites:
 
 Development dependencies are stored in the `dev` dependency group in `pyproject.toml`. [tox](https://github.com/tox-dev/tox) is used to specify test envs and how to install dependencies.
 
-To install package in the editable mode with dev deps:
+To create a venv with dev deps (or use `uv sync`):
 
     just venv
 
