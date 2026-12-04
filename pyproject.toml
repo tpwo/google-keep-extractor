@@ -40,6 +40,7 @@ extend-select = [
     "PLE",  # pylint errors
     "PLW",  # pylint warnings
     "PT",  # pytest style
+    "PTH",  # use pathlib, not os.path and open()
     "RET",  # needless code around return
     "RUF",  # Ruff-specific rules
     "SIM",  # flake8-simplify: simpler forms
