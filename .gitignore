@@ -3,7 +3,7 @@
 *.zip
 .DS_Store
 .coverage
-.ruffle_cache/
+.ruff_cache/
 .tox/
 .venv/
 /Takeout/
