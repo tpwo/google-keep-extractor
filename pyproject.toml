@@ -40,3 +40,7 @@ omit = ["testing/regenerate_expected.py"]
 
 [tool.coverage.report]
 fail_under = 80
+
+[tool.ty.rules]
+# A `# ty: ignore` must name the rules it ignores.
+blanket-ignore-comment = "error"
