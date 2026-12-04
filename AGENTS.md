@@ -24,7 +24,6 @@ Prefer testing all of it at once:
 
 - `google_keep_extractor.py` -- the whole self-contained extraction script
 - `pyproject.toml` -- project config file
-- `requirements-dev.txt` -- dev deps for the project
 - `justfile` -- `just` commands for building and testing the project
 - `tests` -- unit tests
 - `testing` -- input and expected output for tests

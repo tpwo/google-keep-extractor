@@ -6,6 +6,7 @@
 .mypy_cache/
 .ruffle_cache/
 .tox/
+.venv/
 /Takeout/
 /export/
 coverage.xml

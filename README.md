@@ -69,7 +69,7 @@ Prerequisites:
 
 ### Installation and testing
 
-Development dependencies are stored in `requirements-dev.txt`. [tox](https://github.com/tox-dev/tox) is used to specify test envs and how to install dependencies.
+Development dependencies are stored in the `dev` dependency group in `pyproject.toml`. [tox](https://github.com/tox-dev/tox) is used to specify test envs and how to install dependencies.
 
 To install package in the editable mode with dev deps:
 
