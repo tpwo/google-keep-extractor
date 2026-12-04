@@ -83,8 +83,8 @@ def test_label_deduplication(tmp_path: pathlib.Path) -> None:
         'labels': [{'name': 'color_coral'}, {'name': 'sample'}],
     }
     test_file = tmp_path / 'dedup_note.json'
-    with open(test_file, 'w', encoding='utf-8') as f:
-        json.dump(note_data, f)
+    with test_file.open('w', encoding='utf-8') as file:
+        json.dump(note_data, file)
 
     note = google_keep_extractor._load_note(test_file)
     assert note.labels == ['color_coral', 'sample']

@@ -74,7 +74,7 @@ def main() -> int:
         else:
             note_export_path = EXPORT_PATH / f'{timestamp}.md'
 
-        with open(note_export_path, 'w', encoding='utf-8') as file:
+        with note_export_path.open('w', encoding='utf-8') as file:
             file.write(_note_to_str(note))
         _copy_attachments(note)
         print(f'File `{note_export_path}` saved.')
@@ -94,7 +94,7 @@ def _load_notes(folder: pathlib.Path) -> list[Note]:
 
 
 def _load_note(path: pathlib.Path) -> Note:
-    with open(path, encoding='utf-8') as file:
+    with path.open(encoding='utf-8') as file:
         note_obj = json.load(file)
         if note_obj['isTrashed']:
             raise RuntimeError(
