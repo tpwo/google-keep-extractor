@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 import pathlib
 import shutil
+from collections.abc import Iterator
 from unittest import mock
 
 import pytest
@@ -19,19 +20,21 @@ EXPECTED_FILES = sorted(
 
 
 @pytest.fixture
-def import_path(tmp_path):
+def import_path(tmp_path: pathlib.Path) -> pathlib.Path:
     path = tmp_path / 'Takeout' / 'Keep'
     path.mkdir(parents=True)
     return path
 
 
 @pytest.fixture
-def export_path(tmp_path):
+def export_path(tmp_path: pathlib.Path) -> pathlib.Path:
     return tmp_path / 'export'
 
 
 @pytest.fixture
-def patched_paths(import_path, export_path):
+def patched_paths(
+    import_path: pathlib.Path, export_path: pathlib.Path
+) -> Iterator[None]:
     """Point extractor input and output paths at tmp dirs."""
     with (
         mock.patch.object(google_keep_extractor, 'IMPORT_PATH', import_path),
@@ -41,7 +44,9 @@ def patched_paths(import_path, export_path):
 
 
 @pytest.fixture
-def export_dir(import_path, export_path, patched_paths):
+def export_dir(
+    import_path: pathlib.Path, export_path: pathlib.Path, patched_paths: None
+) -> pathlib.Path:
     """Copy test input to tmp input dir and return the tmp export dir."""
     input_dir = TESTING_DIR / 'input' / 'Takeout' / 'Keep'
     shutil.copytree(input_dir, import_path, dirs_exist_ok=True)
@@ -49,13 +54,13 @@ def export_dir(import_path, export_path, patched_paths):
 
 
 @pytest.fixture
-def generated_dir(export_dir):
+def generated_dir(export_dir: pathlib.Path) -> pathlib.Path:
     """Run the extractor on test input and return the export dir."""
     google_keep_extractor.main()
     return export_dir
 
 
-def test_generated_file_set(generated_dir):
+def test_generated_file_set(generated_dir: pathlib.Path) -> None:
     assert EXPECTED_FILES, f'no expected files in {EXPECTED_EXPORT_DIR}'
 
     generated_rel = sorted(
@@ -68,7 +73,9 @@ def test_generated_file_set(generated_dir):
 
 
 @pytest.mark.parametrize('relative_path', EXPECTED_FILES, ids=str)
-def test_generated_file_content(generated_dir, relative_path):
+def test_generated_file_content(
+    generated_dir: pathlib.Path, relative_path: pathlib.Path
+) -> None:
     expected_file = EXPECTED_EXPORT_DIR / relative_path
     generated_file = generated_dir / relative_path
 
@@ -80,7 +87,11 @@ def test_generated_file_content(generated_dir, relative_path):
         assert generated_file.read_bytes() == expected_file.read_bytes()
 
 
-def test_empty_input_dir(export_path, patched_paths, capsys):
+def test_empty_input_dir(
+    export_path: pathlib.Path,
+    patched_paths: None,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     result = google_keep_extractor.main()
 
     assert result == 0
@@ -89,8 +100,10 @@ def test_empty_input_dir(export_path, patched_paths, capsys):
 
 
 def test_note_without_text_or_list_prints_message(
-    import_path, patched_paths, capsys
-):
+    import_path: pathlib.Path,
+    patched_paths: None,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
     note = {
         'title': 'Empty note',
         'createdTimestampUsec': 1780152657754481,

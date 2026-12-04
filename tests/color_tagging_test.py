@@ -12,7 +12,7 @@ from google_keep_extractor import Color
 INPUT_DATA_DIR = pathlib.Path('testing') / 'input' / 'Takeout' / 'Keep'
 
 
-def test_get_color_edge_cases():
+def test_get_color_edge_cases() -> None:
     assert google_keep_extractor._get_color({}) == Color.DEFAULT
     assert (
         google_keep_extractor._get_color({'color': 'DEFAULT'}) == Color.DEFAULT
@@ -27,7 +27,7 @@ def test_get_color_edge_cases():
     assert google_keep_extractor._get_color({'color': 'coral'}) == Color.RED
 
 
-def test_color_extraction_coral_note():
+def test_color_extraction_coral_note() -> None:
     coral_file = INPUT_DATA_DIR / 'Lorem Ipsum with color coral.json'
     assert coral_file.exists()
 
@@ -39,7 +39,7 @@ def test_color_extraction_coral_note():
     assert 'Labels: testcolor, color_coral' in rendered
 
 
-def test_color_extraction_default_note():
+def test_color_extraction_default_note() -> None:
     default_file = INPUT_DATA_DIR / 'Lorem Ipsum with default color.json'
     assert default_file.exists()
 
@@ -51,7 +51,7 @@ def test_color_extraction_default_note():
     assert 'Labels:' not in rendered
 
 
-def test_custom_color_label_toggle():
+def test_custom_color_label_toggle() -> None:
     coral_file = INPUT_DATA_DIR / 'Lorem Ipsum with color coral.json'
     with mock.patch.object(
         google_keep_extractor, 'ADD_CUSTOM_COLOR_LABELS', False
@@ -62,7 +62,7 @@ def test_custom_color_label_toggle():
     assert 'testcolor' in note.labels
 
 
-def test_custom_color_label_prefix():
+def test_custom_color_label_prefix() -> None:
     coral_file = INPUT_DATA_DIR / 'Lorem Ipsum with color coral.json'
     with mock.patch.object(google_keep_extractor, 'COLOR_LABEL_PREFIX', 'c_'):
         note = google_keep_extractor._load_note(coral_file)
@@ -71,7 +71,7 @@ def test_custom_color_label_prefix():
     assert 'testcolor' in note.labels
 
 
-def test_label_deduplication(tmp_path):
+def test_label_deduplication(tmp_path: pathlib.Path) -> None:
     note_data = {
         'title': 'Deduplication test',
         'isTrashed': False,
@@ -91,7 +91,7 @@ def test_label_deduplication(tmp_path):
     assert len(note.labels) == 2
 
 
-def test_label_order_preservation():
+def test_label_order_preservation() -> None:
     note = google_keep_extractor.Note(
         title='Order test',
         created_at=datetime.now(UTC),

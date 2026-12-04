@@ -30,10 +30,6 @@ extend-select = [
     "ANN",  # flake8-annotations: type annotations on functions
 ]
 
-# Don't require typing in tests
-[tool.ruff.lint.per-file-ignores]
-"tests/**" = ["ANN"]
-
 [tool.ruff.lint.isort]
 required-imports = ["from __future__ import annotations"]
 force-single-line = true

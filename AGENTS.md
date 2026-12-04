@@ -32,4 +32,4 @@ Prefer testing all of it at once:
 ## Conventions
 
 - Standard Python 3 conventions but with single quotes, line length 79
-- Use type annotations (skip them in tests), and verify with pre-commit (ty hook defined)
+- Use type annotations everywhere, tests included; pre-commit enforces them with ruff `ANN` rules and checks them with ty
