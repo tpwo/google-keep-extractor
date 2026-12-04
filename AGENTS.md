@@ -31,5 +31,5 @@ Prefer testing all of it at once:
 
 ## Conventions
 
-- Standard Python 3 conventions but with single quotes, line length 79
+- Standard Python 3 conventions, line length 79
 - Use type annotations everywhere, tests included; pre-commit enforces them with ruff `ANN` rules and checks them with ty

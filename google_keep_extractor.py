@@ -11,37 +11,37 @@ from datetime import UTC
 from datetime import datetime
 from enum import StrEnum
 
-TITLE_TIME_FORMAT = '%Y-%m-%d %H:%M:%S'
-FILE_TIME_FORMAT = '%Y-%m-%d_%H-%M-%S'
+TITLE_TIME_FORMAT = "%Y-%m-%d %H:%M:%S"
+FILE_TIME_FORMAT = "%Y-%m-%d_%H-%M-%S"
 
-IMPORT_PATH = pathlib.Path('Takeout/Keep')
-EXPORT_PATH = pathlib.Path('export')
+IMPORT_PATH = pathlib.Path("Takeout/Keep")
+EXPORT_PATH = pathlib.Path("export")
 
 # Configuration for custom color labels
 ADD_CUSTOM_COLOR_LABELS = True
-COLOR_LABEL_PREFIX = 'color_'
+COLOR_LABEL_PREFIX = "color_"
 
-JSON_NOTE_TITLE = 'title'
-JSON_NOTE_TEXT = 'textContent'
-JSON_NOTE_LIST = 'listContent'
-JSON_NOTE_COLOR = 'color'
+JSON_NOTE_TITLE = "title"
+JSON_NOTE_TEXT = "textContent"
+JSON_NOTE_LIST = "listContent"
+JSON_NOTE_COLOR = "color"
 
 
 class Color(StrEnum):
     """Keep note color: internal enum name mapped to its UI color name."""
 
-    RED = 'coral'
-    ORANGE = 'peach'
-    YELLOW = 'sand'
-    GREEN = 'mint'
-    TEAL = 'sage'
-    BLUE = 'fog'
-    CERULEAN = 'storm'
-    PURPLE = 'dusk'
-    PINK = 'blossom'
-    BROWN = 'clay'
-    GRAY = 'chalk'
-    DEFAULT = 'default'
+    RED = "coral"
+    ORANGE = "peach"
+    YELLOW = "sand"
+    GREEN = "mint"
+    TEAL = "sage"
+    BLUE = "fog"
+    CERULEAN = "storm"
+    PURPLE = "dusk"
+    PINK = "blossom"
+    BROWN = "clay"
+    GRAY = "chalk"
+    DEFAULT = "default"
 
 
 @dataclasses.dataclass
@@ -69,34 +69,34 @@ def main() -> int:
     for note in _load_notes(IMPORT_PATH):
         timestamp = note.created_at.strftime(FILE_TIME_FORMAT)
         if note.title:
-            title = re.sub(r'[^\w\-_\. ]', '', note.title).replace(' ', '_')
-            note_export_path = EXPORT_PATH / f'{timestamp}__{title}.md'
+            title = re.sub(r"[^\w\-_\. ]", "", note.title).replace(" ", "_")
+            note_export_path = EXPORT_PATH / f"{timestamp}__{title}.md"
         else:
-            note_export_path = EXPORT_PATH / f'{timestamp}.md'
+            note_export_path = EXPORT_PATH / f"{timestamp}.md"
 
-        with note_export_path.open('w', encoding='utf-8') as file:
+        with note_export_path.open("w", encoding="utf-8") as file:
             file.write(_note_to_str(note))
         _copy_attachments(note)
-        print(f'File `{note_export_path}` saved.')
-    print('Export successful!')
+        print(f"File `{note_export_path}` saved.")
+    print("Export successful!")
     return 0
 
 
 def _load_notes(folder: pathlib.Path) -> list[Note]:
     notes = []
     for item in pathlib.Path(folder).iterdir():
-        if item.suffix == '.json':
+        if item.suffix == ".json":
             try:
                 notes.append(_load_note(item))
             except Exception as err:  # noqa: BLE001 -- skip any bad note, keep going
-                print(f'Error processing file `{item}`: `{err}`')
+                print(f"Error processing file `{item}`: `{err}`")
     return sorted(notes, key=lambda x: x.created_at, reverse=True)
 
 
 def _load_note(path: pathlib.Path) -> Note:
-    with path.open(encoding='utf-8') as file:
+    with path.open(encoding="utf-8") as file:
         note_obj = json.load(file)
-        if note_obj['isTrashed']:
+        if note_obj["isTrashed"]:
             raise RuntimeError(
                 f"Note '{note_obj[JSON_NOTE_TITLE]}' "
                 f"from file '{path}' is trashed"
@@ -105,7 +105,7 @@ def _load_note(path: pathlib.Path) -> Note:
         color = _get_color(note_obj)
         labels = _get_labels(note_obj)
         if ADD_CUSTOM_COLOR_LABELS and color != Color.DEFAULT:
-            color_label = f'{COLOR_LABEL_PREFIX}{color.value}'
+            color_label = f"{COLOR_LABEL_PREFIX}{color.value}"
             if color_label not in labels:
                 labels.append(color_label)
         labels = list(dict.fromkeys(labels))
@@ -121,7 +121,7 @@ def _load_note(path: pathlib.Path) -> Note:
 
 def _get_title_and_date(note: dict[str, object]) -> tuple[str, datetime]:
     usec_to_sec = 1e-6
-    timestamp_usec = note['createdTimestampUsec']
+    timestamp_usec = note["createdTimestampUsec"]
     if not isinstance(timestamp_usec, int):
         raise NotImplementedError
     created_at = datetime.fromtimestamp(timestamp_usec * usec_to_sec, tz=UTC)
@@ -129,12 +129,12 @@ def _get_title_and_date(note: dict[str, object]) -> tuple[str, datetime]:
     title_val = note[JSON_NOTE_TITLE]
     if isinstance(title_val, str) and title_val:
         title = title_val.strip()
-        if note['isArchived']:
-            title = f'[ARCHIVED] {title}'
-        elif note['isPinned']:
-            title = f'[PINNED] {title}'
+        if note["isArchived"]:
+            title = f"[ARCHIVED] {title}"
+        elif note["isPinned"]:
+            title = f"[PINNED] {title}"
     else:
-        title = ''
+        title = ""
 
     return title, created_at
 
@@ -148,7 +148,7 @@ def _get_text(note: dict[str, object]) -> str:
     if JSON_NOTE_LIST in note:
         items = []
         print(
-            f'Note `{note[JSON_NOTE_TITLE]}` '
+            f"Note `{note[JSON_NOTE_TITLE]}` "
             "doesn't have text content. Converting..."
         )
         list_content = note[JSON_NOTE_LIST]
@@ -157,27 +157,27 @@ def _get_text(note: dict[str, object]) -> str:
         for item in list_content:
             if not isinstance(item, dict):
                 continue
-            is_checked = item.get('isChecked')
-            text = item.get('text')
+            is_checked = item.get("isChecked")
+            text = item.get("text")
             if not isinstance(text, str):
-                text = ''
-            checkbox = '[x]' if is_checked else '[ ]'
-            items.append(f'* {checkbox} {text}')
-        return '\n'.join(items) + '\n'
+                text = ""
+            checkbox = "[x]" if is_checked else "[ ]"
+            items.append(f"* {checkbox} {text}")
+        return "\n".join(items) + "\n"
     print(
         f"Note `{note[JSON_NOTE_TITLE]}` doesn't have `textContent` "
-        f'or `{JSON_NOTE_LIST}`. No text will be extracted.'
+        f"or `{JSON_NOTE_LIST}`. No text will be extracted."
     )
-    return ''
+    return ""
 
 
 def _get_attachments(note: dict[str, object]) -> list[str]:
-    attachments = note.get('attachments')
+    attachments = note.get("attachments")
     if isinstance(attachments, list):
         file_paths = []
         for attachment in attachments:
             if isinstance(attachment, dict):
-                file_path = attachment.get('filePath')
+                file_path = attachment.get("filePath")
                 if isinstance(file_path, str):
                     file_paths.append(file_path)
         return file_paths
@@ -185,12 +185,12 @@ def _get_attachments(note: dict[str, object]) -> list[str]:
 
 
 def _get_labels(note: dict[str, object]) -> list[str]:
-    labels = note.get('labels')
+    labels = note.get("labels")
     if isinstance(labels, list):
         names = []
         for label in labels:
             if isinstance(label, dict):
-                name = label.get('name')
+                name = label.get("name")
                 if isinstance(name, str):
                     names.append(name)
         return names
@@ -221,25 +221,25 @@ def _note_to_str(note: Note) -> str:
 
     Ends note content with a single newline as in common Unix standard.
     """
-    attachments_str = '\n'.join(
-        f'![{pathlib.Path(attachment).name}](attachments/{attachment})'
+    attachments_str = "\n".join(
+        f"![{pathlib.Path(attachment).name}](attachments/{attachment})"
         for attachment in note.attachments
     )
-    labels_str = f'Labels: {", ".join(note.labels)}' if note.labels else ''
-    all_elems = f'# {note.title}', note.text, attachments_str, labels_str
+    labels_str = f"Labels: {', '.join(note.labels)}" if note.labels else ""
+    all_elems = f"# {note.title}", note.text, attachments_str, labels_str
     existing_elems = [elem.strip() for elem in all_elems if elem]
-    md_content = '\n\n'.join(existing_elems)
-    return md_content + '\n'
+    md_content = "\n\n".join(existing_elems)
+    return md_content + "\n"
 
 
 def _copy_attachments(note: Note) -> None:
     for attachment in note.attachments:
         src_path = IMPORT_PATH / attachment
-        dest_path = EXPORT_PATH / 'attachments' / attachment
+        dest_path = EXPORT_PATH / "attachments" / attachment
         dest_path.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(src_path, dest_path)
-        print(f'Copied attachment `{src_path}` to `{dest_path}`')
+        print(f"Copied attachment `{src_path}` to `{dest_path}`")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     raise SystemExit(main())

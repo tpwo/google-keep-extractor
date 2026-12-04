@@ -15,9 +15,6 @@ dev = [
 [tool.ruff]
 line-length = 79
 
-[tool.ruff.format]
-quote-style = "single"
-
 [tool.ruff.lint]
 extend-select = [
     "A",  # flake8-builtins: names that shadow builtins
