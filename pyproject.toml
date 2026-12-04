@@ -27,7 +27,12 @@ extend-select = [
     "UP",
     "B",
     "SIM",
+    "ANN",  # flake8-annotations: type annotations on functions
 ]
+
+# Don't require typing in tests
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["ANN"]
 
 [tool.ruff.lint.isort]
 required-imports = ["from __future__ import annotations"]
@@ -39,16 +44,3 @@ omit = ["testing/regenerate_expected.py"]
 
 [tool.coverage.report]
 fail_under = 80
-
-[tool.mypy]
-files = ["."]
-strict = true
-exclude = ["^venv/"]
-
-# Don't require typing in tests
-[[tool.mypy.overrides]]
-module = [
-    "tests.*",
-    "testing.*",
-]
-disallow_untyped_defs = false
